@@ -105,12 +105,16 @@ Die Touch-Achsen (`TOUCH_SWAP_XY`, `TOUCH_MIRROR_X`, `TOUCH_MIRROR_Y`) lassen si
 
 Für den Bring-up gibt es die eingebaute App „Gerätetest“ (siehe [Apps](Apps#gerätetest)): Sie prüft Uhr, Akku, SD-Karte und Funk auf einmal sowie Bildschirm, Schlieren nach Teil-Refreshs, Touch, NFC (Karte an die Rückseite), Frontlicht und Summer Schritt für Schritt. Beim Touch nennt sie gespiegelte oder vertauschte Achsen samt den Konstanten in `mc_board`. Ihr „Akku-Protokoll“ schreibt jede Minute Laufzeit, Spannung, Prozent und Laden in `akku.csv` (Datenordner der App, letzte 240 Zeilen) und läuft im Hintergrund weiter, etwa für Strommessungen. Flashen, Log und Coredump übernimmt `tools/device.sh`, siehe [Erste-Schritte](Erste-Schritte#firmware-bauen-und-flashen).
 
+## Abgleich mit M5Stacks Firmware
+
+Die Treiber sind mit M5Stacks eigener Firmware [M5PaperMono-UserDemo](https://github.com/m5stack/M5PaperMono-UserDemo) (MIT, läuft auf echter Hardware) und dem Schaltplan V0.6.2 abgeglichen. Pins, I2C-Adressen, die Belegung des M5IOE1, Ausrichtung und Touch stimmen. Mosscode 0.38.1 übernimmt daraus die Einstellungen des LoRa-Moduls (TCXO 3,0 V, LDO, 140 mA), Wartezeiten und Wiederholungen beim Start von M5PM1, M5IOE1, microSD und NFC, das Löschen alter Weck- und IRQ-Einstellungen im M5PM1 und im RX8130 sowie den Boot-Schutz. Offene Fragen zur Anzeige (Adressierung im Graumodus, Booster, SPI-Takt, eigene LUTs) stehen in `docs/bringup.md`, Abschnitt „Abgleich mit M5Stacks eigener Firmware“.
+
 ## Aus der Doku erschlossen, unbedingt prüfen
 
 | Was | Annahme | Quelle |
 | --- | --- | --- |
-| M5IOE1-Pins | Index = PYGn − 1 (EPD_PWR 2 und EPD_RST 4 durch das M5-Beispiel bestätigt) | M5-Beispiel, PinMap |
-| TP_RST, TP_PWR, TF_EN, TF_DET, LORA_RST, LORA_ANT_SW | aus der Spaltenreihenfolge der PinMap | PinMap (flach), Schaltplan prüfen |
+| M5IOE1-Pins | Index = PYGn − 1; alle Zuordnungen stimmen mit dem Schaltplan V0.6.2 überein, PYG7 ist frei | Schaltplan V0.6.2 (geprüft) |
+| TP_RST, TP_PWR, TF_EN, TF_DET, LORA_RST, LORA_ANT_SW | PYG6, PYG13, PYG14, PYG1, PYG10, PYG2; `TF_DET` über den internen Pull-up des M5IOE1 | Schaltplan V0.6.2 (geprüft) |
 | Grau-Modus | RAM X läuft im Graumodus rückwärts | Kommentar im M5-Beispiel |
 | M5PM1-Schlafmodus | I2C-Schlaf abgeschaltet (Register 0x09) | M5PM1-Bibliothek |
 | IP2315 (Lader) | nicht dauerhaft am Bus lassen, PYG11 bleibt aus | M5Stack-Doku |
@@ -118,8 +122,8 @@ Für den Bring-up gibt es die eingebaute App „Gerätetest“ (siehe [Apps](App
 | Ladezustand | Lader nicht angebunden; „lädt“ = am USB mit eingeschaltetem Laden, auch bei vollem Akku | M5PM1-Bibliothek, Launcher |
 | Panel-Reset | 10 ms low, 10 ms high (Launcher 8 ms/2 ms; GxEPD2 nennt 10 ms) | GxEPD2, Launcher |
 | Summer | passiver Piezo an GPIO 42, per PWM (LEDC), 2,7 kHz, 50 % | Pinout |
-| SX1262-TCXO | 1,6 V an DIO3 wie bei MeshCore, sonst ohne TCXO | MeshCore-Standard, Schaltplan prüfen |
-| SX1262-Antennenpfad | DIO2 schaltet TX/RX, M5IOE1 PYG2 (`LORA_ANT_SW`) high | Annahme, Schaltplan prüfen |
+| SX1262-TCXO, Regler, Strom | 3,0 V an DIO3, LDO, Strombegrenzung 140 mA (ab Mosscode 0.38.1) | M5Stacks Firmware `M5PaperMono-UserDemo` (`hal_lora.cpp`) |
+| SX1262-Antennenpfad | DIO2 schaltet TX/RX, M5IOE1 PYG2 (`SX_ANT_SW`) dauerhaft high | `M5PaperMono-UserDemo`, Schaltplan V0.6.2 |
 | SX1262-Strom | M5PM1-GPIO 2 (`LORA_EN`) high schaltet das Modul ein | PinMap |
 | PSRAM | Octal-Modus; `SPIRAM_IGNORE_NOTFOUND` ist an | noch nicht auf Hardware geprüft |
 
@@ -143,6 +147,8 @@ Die Liste in der Reihenfolge abarbeiten; jeder Schritt baut auf dem vorigen auf.
 | 10. LoRa und MeshCore | Log `sx1262: 869.618 MHz, BW 62.5 kHz, SF8 …` mit der TCXO-Spannung („trying without“: kein TCXO oder andere Spannung, 1,8 V probieren; `begin: -2`: LORA_EN, Reset, NSS 41, BUSY 21 prüfen); „Bekannt machen“ wird vom MeshCore-Gerät in der Nähe gesehen; Advert kommt an; Direktnachricht hin und zurück mit Status „zugestellt“; öffentlicher Kanal in beide Richtungen; Reichweite (sonst Antennenschalter und DIO2); Funkeinstellungen wirken ohne Neustart; Hashtag-Kanal mit der MeshCore-App; Neustart behält Name, Schlüssel, Kontakte, Kanäle; Stromaufnahme im Empfang messen |
 | 11. NFC | Log `st25r3916: ready (IRQ 6)` (sonst „not found at 0x50“: Enable/Reset über M5IOE1 PYG4 und I2C-Scan prüfen); Gerätetest: NTAG an die Rückseite, Typ und UID erscheinen, Reichweite notieren; App „NFC“: NTAG mit NDEF, MIFARE Classic, ISO 15693 lesen; Text, Link und Kontakt auf eine NTAG215 schreiben; Karte nachahmen mit Android und iPhone, danach wieder lesen; Stromaufnahme (Suchen, Emulation) messen, siehe [NFC](NFC) |
 
-**Wenn etwas schiefgeht:** Anzeige fehlerhaft → Einstellungen → „Aktualisieren“ → „Ganz“ oder „Nur voll“ (ohne neu zu flashen); Abstürze beim Start → nach 2 in 3 Starts abgesicherter Modus, `tools/device.sh coredump`; Bootschleife → trotzdem flashbar über den USB-Seriell/JTAG-Port (sonst Download-Modus von Hand, GPIO 0 beim Start auf Masse); zurück zur Werksfirmware mit `tools/device.sh restore` oder M5Burner; zum Vergleich Launcher (<https://github.com/bmorcelli/Launcher>). Einzelheiten in `docs/bringup.md`.
+**Boot-Schutz (ab 0.38.1):** Stürzt microSD, Touch, LoRa oder NFC beim Start ab oder hängt länger als 15 s, startet das Gerät neu und lässt diesen Teil weg (Log: `… crashed or hung while starting: off until the device is switched off`). Aus- und wieder Einschalten versucht ihn erneut. Anzeige und Namensschild laufen so auch dann, wenn Funk oder NFC noch nicht gehen.
+
+**Wenn etwas schiefgeht:** Anzeige fehlerhaft → Einstellungen → „Aktualisieren“ → „Ganz“ oder „Nur voll“ (ohne neu zu flashen); Abstürze beim Start → nach 2 in 3 Starts abgesicherter Modus, `tools/device.sh coredump`; Bootschleife → trotzdem flashbar über den USB-Seriell/JTAG-Port (sonst Download-Modus von Hand: Ein-Taste halten, bis die rote LED blinkt); zurück zur Werksfirmware mit `tools/device.sh restore` oder M5Burner; zum Vergleich Launcher (<https://github.com/bmorcelli/Launcher>). Einzelheiten in `docs/bringup.md`.
 
 Danach folgen die Fragen, die erst Messungen beantworten: Speicherquoten, Akku-Strategie, ob MeshCore im Ruhezustand weiterläuft. Siehe [Roadmap-und-Status](Roadmap-und-Status).

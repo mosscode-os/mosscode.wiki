@@ -100,6 +100,10 @@ Mit `tools/device.sh` geht es kürzer (Standard-`PORT` ist `/dev/ttyACM0`; der B
 | `tools/device.sh backup [PORT]` | ganzen Flash (16 MB) sichern nach `build-device/backup/<Zeit>.bin`, vor dem ersten Flashen |
 | `tools/device.sh restore DATEI [PORT]` | eine solche Sicherung zurückschreiben (Werksfirmware) |
 
+Die microSD-Karte (FAT32) bereitet `tools/sd-card.sh MOUNTPUNKT` vor: Es legt den signierten Katalog nach `/store/` (aus `spores/dist/`, mit `--release` aus dem aktuellen Release von [spores](https://github.com/mosscode-os/spores/releases)) und die Testbücher nach `/books/`; auf der Karte wird nichts gelöscht.
+
+Verbindet sich esptool nicht (etwa mit der Werksfirmware), den Download-Modus von Hand wählen: USB-Kabel dran, Ein-Taste halten, bis die rote LED blinkt, dann loslassen.
+
 `PORT` ist die serielle Schnittstelle des Geräts. Die Firmware ist **ungeprüft** auf echter Hardware; geh vor dem ersten Flashen die Checkliste unter [Hardware-PaperMono](Hardware-PaperMono) durch. Sichere vorher die MeshCore-Identität, falls schon eine andere Firmware auf dem Gerät war, und merke dir die Werksfirmware für einen Factory Reset.
 
 Die Partitionstabelle (16 MB Flash) legt zwei OTA-Slots zu je 4 MiB an, dazu NVS, Coredump (64 KiB) und eine Datenpartition `storage` (8000 KiB). OTA-Updates gibt es ab Mosscode 0.38 (siehe [Netz-und-Updates](Netz-und-Updates)); bis Mosscode 0.37 sind sie nicht umgesetzt.
