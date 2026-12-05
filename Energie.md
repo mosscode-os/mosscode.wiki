@@ -44,7 +44,7 @@ Wecker- und Power-Dienst fragen denselben fälligen Alarm nicht mehr gegeneinand
 
 ## „lädt“
 
-Der M5PM1 hat kein Lade-Flag, und der Lader IP2315 ist nicht angebunden. „Lädt“ heißt deshalb: Das Gerät hängt am USB-Strom (die Stromquelle des M5PM1 ist 5VIN), und das Laden ist eingeschaltet, auch wenn der Akku schon voll ist. Die Statusleiste zeigt dann das Lade-Symbol, der Ruhebildschirm „Akku 64 %, lädt“. Das stammt aus der M5PM1-Bibliothek und der Firmware Launcher und ist **ungeprüft**.
+Am Akku lädt das Gerät nie. Hängt es am USB-Strom (die Stromquelle des M5PM1 ist 5VIN), fragt Mosscode ab 0.38.2 den Lader IP2316: Der IO-Expander schaltet ihn kurz an den I2C-Bus (PYG11), Register `0xC7` Bit 7 heißt „lädt“ (laut M5Unified: `0x82` lädt, `0x45` voll, `0x00` aus). Antwortet er nicht, gilt wie bis 0.38.1 „am USB = lädt“. Die Statusleiste zeigt dann das Lade-Symbol, der Ruhebildschirm „Akku 64 %, lädt“. Das ist **ungeprüft**.
 
 ## Frontlicht
 

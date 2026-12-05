@@ -89,9 +89,9 @@ Einstellungen → Anzeige → „Scharfe Schrift (Test)“ (gespeichert, Standar
 
 | Eigenschaft | Wert |
 | --- | --- |
-| Anschluss | SPI2, 20 MHz, Chip-Select von Hand, DMA-Zwischenpuffer von 4092 Byte im internen RAM |
+| Anschluss | SPI2, 20 MHz (wahlweise 40 MHz wie M5GFX), Chip-Select von Hand, DMA-Zwischenpuffer von 4092 Byte im internen RAM |
 | Controller-Rahmen | 800 × 480, Zeilen zu 100 Byte; RAM X entspricht der OS-Zeile y, RAM Y der OS-Spalte x |
-| Arbeitsspeicher | 3 Ebenen zu 48 000 Byte im PSRAM (schwarz/weiß und zwei Grau-Ebenen) |
+| Arbeitsspeicher | 5 Ebenen zu 48 000 Byte im PSRAM: schwarz/weiß, zwei Grau-Ebenen, das Bild in RAM 2 und die Maske „grau auf dem Glas“ |
 
 ### Voll-Refresh (vier Graustufen)
 
@@ -107,7 +107,24 @@ Der Controller vergleicht beim Teil-Refresh RAM 1 („neu“) mit RAM 2 („vorh
 2. Danach schreibt er **dasselbe Fenster auch in RAM 2**. Sonst bliebe RAM 2 auf dem Stand des letzten Voll-Refreshs, und ein zurückgeänderter Pixel würde beim nächsten Mal nicht wieder angesteuert.
 3. Schlägt dabei etwas fehl, ist RAM 2 unbekannt, und der nächste Refresh wird ein Voll-Refresh.
 
+**Grau auf dem Glas (ab 0.38.2):** Die Teil-Wellenform treibt nur Pixel, deren Bits in RAM 1 und RAM 2 verschieden sind. Ein Pixel, das ein Voll-Refresh grau hinterlassen hat und dessen Punktraster-Wert schon dem Ziel entspricht, bliebe deshalb grau. Der Treiber merkt sich nach jedem Voll-Refresh, welche Pixel grau sind, und schreibt für sie vor dem Teil-Refresh das Gegenteil des Ziels in RAM 2 (nach dem Modell des Glases in FreeInk). Danach gilt das Fenster als schwarz/weiß.
+
 Das Fenster-Verfahren kam mit OS 0.26.0. Davor blieb RAM 2 stehen. Mit `partial_window = false` im Board schickt der Treiber wieder den ganzen Rahmen (Ausweichlösung für den Bring-up; ohne neu zu flashen geht das mit der Refresh-Art „Ganz“).
+
+### Varianten für die Inbetriebnahme
+
+Weil der Treiber noch nie auf dem Panel lief, lassen sich einige Einstellungen in `idf.py menuconfig` → „Mosscode panel (bring-up)“ umschalten (`main/Kconfig.projbuild`, ab Mosscode 0.38.2):
+
+| Variante | Standard | Wirkung |
+| --- | --- | --- |
+| Waveform des Voll-Refreshs | OTP | statt der Wellenform im Panel eine der Tabellen „quality“ oder „text“ aus M5GFX, die M5Stacks eigene Firmware auf dem PaperMono nutzt (LovyanGFX, FreeBSD-Lizenz, siehe [Lizenzen](Lizenzen)); Auslöser `0x22` = `0xC7` |
+| Schwarz-Weiß-Adressierung im Grau-Modus | aus | Grau-Ebenen wie die Schwarz-Weiß-Ebenen (`0x11` = `0x03`) statt mit rückwärts laufendem X; bei den M5GFX-Tabellen immer an |
+| Booster `0x40` | aus | letztes Byte des Booster-Softstarts wie M5GFX statt `0x80` |
+| SPI 40 MHz | aus | wie M5GFX |
+| Grau auf dem Glas treiben | an | siehe oben |
+| Teil-Refresh nur im Fenster | an | aus: ganzer Rahmen (wie die Refresh-Art „Ganz“) |
+
+Die Reihenfolge zum Ausprobieren steht in `docs/bringup.md`, Abschnitt 3.
 
 ### Ausrichtung
 

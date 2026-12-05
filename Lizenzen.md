@@ -55,7 +55,8 @@ Fremder Code behält seine Lizenz und seinen Copyright-Hinweis. Er liegt als Git
 | FreeInkBook (aus freeink-sdk-mono) | MIT, mit expat (MIT), miniz (MIT), libunibreak (zlib), pngle (MIT), TJpgDec, stb_truetype (MIT/Public Domain), Trennmuster Deutsch und Englisch aus hyph-utf8 (MIT bzw. frei) | Engine des Lesers (`third_party/freeinkbook`) |
 | Monocypher 4.0.2 | BSD-2-Clause oder CC0 (nach Wahl) | Ed25519 im OS (SHA-256 ist in `mc_crypto` selbst geschrieben) |
 | GxEPD2 (Jean-Marc Zingg) in der Launcher-Fassung | GPL-3.0 | Teil-Refresh im Fenster, siehe oben |
-| M5Stack: `M5PaperMono-OTP-Demo`, `M5IOE1`, `M5PM1` | MIT | Registerangaben und Abläufe der Treiber (Copyright M5Stack) |
+| M5Stack: `M5PaperMono-OTP-Demo`, `M5PaperMono-UserDemo`, `M5IOE1`, `M5PM1`, M5Unified | MIT | Registerangaben, Wartezeiten und Abläufe der Treiber (Copyright M5Stack) |
+| LovyanGFX (in M5GFX), Look-up-Tabellen des SSD1677 | FreeBSD (BSD-2-Clause), Copyright (c) 2020 lovyan03 | wahlweise Wellenform des Voll-Refreshs (`components/mc_drv_ssd1677/src/mc_ssd1677_lut.h`, Lizenztext dort) |
 | LittleFS (`joltwallet/littlefs` 1.23.4, ESP-IDF-Komponente) | MIT | Flash-Volume `/flash` (`mc_fs`), nur im Gerät-Build |
 | M5Unit-NFC mit M5UnitUnified, M5Utility, M5HAL (M5Stack) | MIT | Treiber des NFC-Chips ST25R3916, als Submodule; ST RFAL wird wegen seiner Lizenz bewusst nicht genutzt, siehe [NFC](NFC) |
 | Firmware Launcher | MIT | Abgleich der Pins und Abläufe (der Panel-Treiber darin: GPL-3.0) |
@@ -90,3 +91,39 @@ Das Namensschild [40C3-Namebadge](40C3-Namebadge) bringt Dateien mit eigenen Liz
 ## Hinweis
 
 Diese Seite fasst die Lizenzlage zusammen und ersetzt nicht die Lizenztexte in den Repos.
+
+## Lizenztext LovyanGFX (Look-up-Tabellen des SSD1677)
+
+Die Firmware-Images von Mosscode ab 0.38.2 enthalten Look-up-Tabellen aus LovyanGFX (über M5GFX). Deren Lizenz verlangt diesen Hinweis:
+
+```
+Software License Agreement (FreeBSD License)
+
+Copyright (c) 2020 lovyan03 (https://github.com/lovyan03)
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+The views and conclusions contained in the software and documentation are those
+of the authors and should not be interpreted as representing official policies,
+either expressed or implied, of the FreeBSD Project.
+```

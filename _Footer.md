@@ -1,1 +1,1 @@
-Mosscode · OS 0.38.1 · SDK 0.17.0 · Gate-ABI 0.23 · nie auf Hardware getestet · [Repository](https://github.com/mosscode-os/mosscode) · GPL-3.0-or-later mit Zusatzerlaubnis für Apps, siehe [Lizenzen](Lizenzen)
+Mosscode · OS 0.38.2 · SDK 0.17.0 · Gate-ABI 0.23 · nie auf Hardware getestet · [Repository](https://github.com/mosscode-os/mosscode) · GPL-3.0-or-later mit Zusatzerlaubnis für Apps, siehe [Lizenzen](Lizenzen)
