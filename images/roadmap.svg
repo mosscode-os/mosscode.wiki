@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 692" width="760" height="692" role="img" aria-label="Sechs Wellen bis zur ersten Store-App, MVP nach Welle 2" font-size="13">
+<style>
+.ink{fill:#1f2328}.quiet{fill:#59636e}.edge{stroke:#8c959f}.edgef{fill:#8c959f}
+.box{fill:none;stroke:#8c959f;stroke-width:1.25}
+.main{fill:#2f81f7;fill-opacity:.12;stroke:#2f81f7;stroke-width:2}
+.tint{fill:#d0d7de;stroke:#8c959f;stroke-width:1.25}
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){
+.ink{fill:#e6edf3}.quiet{fill:#9198a1}.edge{stroke:#6e7681}.edgef{fill:#6e7681}
+.box{stroke:#6e7681}.main{fill:#4493f8;stroke:#4493f8}.tint{fill:#30363d;stroke:#6e7681}}
+</style>
+<text x="24" y="34" class="ink" font-size="15" font-weight="600">Sechs Wellen bis zur ersten Store-App, MVP nach Welle 2</text>
+<rect x="24" y="56" width="672" height="72" rx="8" class="box"/>
+<text x="40" y="80" class="ink" font-weight="600">Welle 0 · Grundlagen (host-only, vor Lieferung)</text>
+<text x="40" y="100" class="ink" font-size="11.5">Repo, Build mit ESP-IDF, layers.conf und Schichten-Checker, Gate-Skelett</text>
+<text x="40" y="116" class="ink" font-size="11.5">Simulator für UI und E-Paper-Refresh am PC</text>
+<rect x="24" y="164" width="672" height="72" rx="8" class="box"/>
+<text x="40" y="188" class="ink" font-weight="600">Welle 1 · Hardware-Bring-up</text>
+<text x="40" y="208" class="ink" font-size="11.5">Board/HAL, M5PM1 Power-IC, IO-Expander, Tasten, Touch</text>
+<text x="40" y="224" class="ink" font-size="11.5">E-Paper mit OTP-Waveform des Herstellers, Frontlicht, Akku</text>
+<rect x="24" y="272" width="672" height="72" rx="8" class="main"/>
+<text x="40" y="296" class="ink" font-weight="600">Welle 2 · OS-Dienste und Shell (MVP)</text>
+<text x="40" y="316" class="ink" font-size="11.5">Settings, Dateisystem, Notify, Uhr, WLAN-Setup, Display-Refresh-Planer</text>
+<text x="40" y="332" class="ink" font-size="11.5">Shell mit Startbildschirm, Statusleiste und App-Wechsel; OTA mit A/B-Slots</text>
+<rect x="24" y="380" width="672" height="72" rx="8" class="box"/>
+<text x="40" y="404" class="ink" font-weight="600">Welle 3 · MeshCore</text>
+<text x="40" y="424" class="ink" font-size="11.5">PaperMono-Board-Variante für den SX1262, Radio-Owner im OS</text>
+<text x="40" y="440" class="ink" font-size="11.5">mesh-App mit Kontakten und Chat, Sicherung der Identität auf SD</text>
+<rect x="24" y="488" width="672" height="72" rx="8" class="box"/>
+<text x="40" y="512" class="ink" font-weight="600">Welle 4 · App-Lebenszyklus</text>
+<text x="40" y="532" class="ink" font-size="11.5">Quoten, Task-Buch, Stoppen mit Frist, Crash-Zuordnung, Safe Mode</text>
+<text x="40" y="548" class="ink" font-size="11.5">Einstellungsseite „Apps“, NFC-Dienst</text>
+<rect x="24" y="596" width="672" height="72" rx="8" class="box"/>
+<text x="40" y="620" class="ink" font-weight="600">Welle 5 · WASM-Apps und Store</text>
+<text x="40" y="640" class="ink" font-size="11.5">WAMR-Laufzeit, Gate-Funktionen als WASM-Imports, Paket-Signaturen</text>
+<text x="40" y="656" class="ink" font-size="11.5">Store-App mit Katalog; Ziel: erste Store-App installiert</text>
+<line x1="48" y1="128" x2="48" y2="164" class="edge" stroke-width="1.25"/>
+<path d="M48 138l8 8l-8 8l-8 -8z" class="tint"/>
+<text x="68" y="150" class="quiet" font-size="11.5">Gate: Schichten-Check im CI grün, Gate-Skelett baut</text>
+<line x1="48" y1="236" x2="48" y2="272" class="edge" stroke-width="1.25"/>
+<path d="M48 246l8 8l-8 8l-8 -8z" class="tint"/>
+<text x="68" y="258" class="quiet" font-size="11.5">Gate: Bild, Touch und Akku-Anzeige laufen 24 h stabil</text>
+<line x1="48" y1="344" x2="48" y2="380" class="edge" stroke-width="1.25"/>
+<path d="M48 354l8 8l-8 8l-8 -8z" class="tint"/>
+<text x="68" y="366" class="quiet" font-size="11.5">Gate: MVP-Shell mit Startbildschirm und Einstellungen läuft</text>
+<line x1="48" y1="452" x2="48" y2="488" class="edge" stroke-width="1.25"/>
+<path d="M48 462l8 8l-8 8l-8 -8z" class="tint"/>
+<text x="68" y="474" class="quiet" font-size="11.5">Gate: Nachrichten mit einem anderen MeshCore-Node ausgetauscht</text>
+<line x1="48" y1="560" x2="48" y2="596" class="edge" stroke-width="1.25"/>
+<path d="M48 570l8 8l-8 8l-8 -8z" class="tint"/>
+<text x="68" y="582" class="quiet" font-size="11.5">Gate: Ein App-Absturz löst Safe Mode aus, das OS läuft weiter</text>
+</svg>
